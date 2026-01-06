@@ -1,0 +1,34 @@
+#This playbook copies files from the Ansible control node to all managed hosts while 
+#ensuring correct ownership, permissions, and backup of existing files.
+---
+- name: copying files to remote
+  hosts: all
+
+  tasks:
+  - name: copy files
+    copy:
+      src: <source of file>
+      dest: <destination of file>
+      owner:
+      group:
+      mode:
+      backup: true
+
+
+--- 
+- name: file module
+  hosts: all
+    
+  tasks:
+  - name: creating a file
+    file:
+      path: <path>
+      state: touch
+      owner:
+      group:
+      mode:
+  - name: creating a directory
+    file:
+      path:
+      state: directory
+        

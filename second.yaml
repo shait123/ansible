@@ -1,0 +1,17 @@
+# This Ansible playbook installs the Nginx web server on the target host (localhost) 
+#using the yum module and ensures that the Nginx service is started and enabled at system boot using the service module
+---
+- name: install and start the service 
+  hosts: localhost
+
+  tasks:
+  - name: installing nginx
+    yum: 
+      name: nginx
+      state: present
+
+  - name: starting the nginx service
+    service:
+      name: nginx
+      state: started
+      enabled: true

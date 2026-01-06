@@ -1,0 +1,40 @@
+#This playbook checks whether Ansible can 
+#connect to the target host (localhost) successfully.
+
+---
+- name: First Basic PB
+  hosts: localhost
+
+  tasks:
+    - name: Test connectivity
+      ping: 
+
+
+#cronjob for our creating the script 
+---
+- name: cron setup
+  hosts: localhost
+
+  tasks:
+  - name: add cron job
+    cron:
+      name: run test script
+      minute: 30
+      hour: 18
+      day: 15
+      month: "*"
+      weekday: "*"
+      user: root
+      job: /tmp/script/script.sh
+
+
+#remove the cron job 
+---
+- name: modify cron
+  hosts: localhost
+
+  tasks:
+  - name: remvoe cron job
+    cron:
+      name: run test script
+      state: absent
