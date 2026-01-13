@@ -1,0 +1,63 @@
+oot@master:/# vi inventory
+root@master:/# cd nginx-role-lab
+root@master:/nginx-role-lab# vi inventory
+root@master:/nginx-role-lab# ansible-galaxy init roles/nginx
+- Role roles/nginx was created successfully
+root@master:/nginx-role-lab# ls
+inventory  roles
+root@master:/nginx-role-lab# vi roles/nginx/tasks/main.yml
+root@master:/nginx-role-lab# vi site.yml
+root@master:/nginx-role-lab# ansible-playbook -i inventory site.yml
+
+PLAY [install and enable nginx on localhost] ***********************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+
+TASK [nginx : install nginx] ***************************************************
+changed: [localhost]
+
+TASK [nginx : start and enable nginx service] **********************************
+fatal: [localhost]: FAILED! => {"changed": false, "msg": "value of state must be one of: reloaded, restarted, started, stopped, got: present"}
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=2    changed=1    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0
+
+root@master:/nginx-role-lab# vi roles/nginx/tasks/main.yml
+root@master:/nginx-role-lab# ansible-playbook -i inventory site.yml
+root@master:/nginx-role-lab# vi roles/nginx/tasks/main.yml
+root@master:/nginx-role-lab# ansible-playbook -i inventory site.yml
+
+PLAY [install and enable nginx on localhost] ***********************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+
+TASK [nginx : install nginx] ***************************************************
+ok: [localhost]
+
+TASK [nginx : start and enable nginx service] **********************************
+ok: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+root@master:/nginx-role-lab# cat roles/nginx/tasks/main.yml
+---
+- name: install nginx
+  package:
+    name: nginx
+    state: present
+  tags: install
+- name: start and enable nginx service
+  service:                                                                                                                   
+    name: nginx                                                                                                              
+    state: started                                                                                                           
+    enabled: true                                                                                                            
+root@master:/nginx-role-lab# cat site.yml                                                                                    
+- name: install and enable nginx on localhost                                                                                
+  hosts: web                                                                                                                 
+  become: true                                                                                                               
+  roles:                                                                                                                     
+    - role: nginx                                                                                                            
+      tags: nginx                            
